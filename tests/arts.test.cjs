@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const scripts = ['loot','data','skills','world','drops','game','night','ui','atlas','main'].map(name =>
+const scripts = ['loot','data','skills','world','drops','game','night','landscape','ui','atlas','main'].map(name =>
   new vm.Script(fs.readFileSync(path.resolve(__dirname,'../app',name+'.js'),'utf8'),{filename:name+'.js'}));
 
 // Keep the real game, save slot, road callbacks and confirmation actions.
@@ -16,19 +16,19 @@ function app() {
   const math=Object.create(Math), storage=new Map();
   math.random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
   const noop=()=>{};
-  const node=()=>({style:{},innerHTML:'',appendChild:noop,remove:noop,querySelector:()=>null});
+  const node=()=>({style:{},innerHTML:'',appendChild:noop,remove:noop,querySelector:()=>null,getContext:()=>({})});
   const ids=Object.fromEntries(['stage','hud','overlay','menu','toast','tooltip'].map(k=>[k,node()]));
   const ctx=vm.createContext({
-    Math:math,innerWidth:1536,innerHeight:864,cv:node(),ctx:{setTransform:noop},
+    Math:math,TAU:2*Math.PI,innerWidth:1536,innerHeight:864,cv:node(),ctx:{setTransform:noop},
     document:{getElementById:id=>ids[id]||null,createElement:node},
     localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
     performance:{now:()=>0},sound:{play:noop,volume:noop,scene:noop,pause:noop,unlock:noop},
-    Actors:{figure:()=>''},artReady:new Promise(noop),camera:noop,
+    Actors:{figure:()=>''},artReady:new Promise(noop),camera:noop,world:noop,requestAnimationFrame:noop,
     addEventListener:noop,setTimeout:noop,clearTimeout:noop
   });
   ctx.window=ctx;
   for(const script of scripts)script.runInContext(ctx);
-  return vm.runInContext('({Math,Arts,Land,Game,Night,fresh,jobs,start,action,read,dist,MW,MH,bound,get g(){return g},get panel(){return panel}})',ctx);
+  return vm.runInContext('({Math,Arts,Land,Game,Night,fresh,jobs,start,action,read,dist,MW,MH,bound,frame,get g(){return g},get panel(){return panel}})',ctx);
 }
 
 function advance(g,seconds) {
@@ -256,6 +256,29 @@ test('全场景面积和步行边界分别扩大到九倍，出生点、路标�
   night.enter(1);inspect(night);
 });
 
+test('四章和长夜的实际刷怪点横跨新地图，四个方向都超出原有可行走区域',()=>{
+  const {Game,Night,fresh}=app();
+  function formations(Type,zone,waves){
+    const p=fresh(0);Object.assign(p,{level:17,ends:[0],unlocked:4});
+    const g=new Type(p,()=>{}),sites=[];
+    g.enter(zone);
+    for(let wave=1;wave<=waves;wave++){
+      assert.equal(g.wave,wave);
+      sites.push(...g.mobs.map(({x,y})=>({x,y})));
+      if(wave===waves)break;
+      for(let i=0;i<60*10&&g.wave===wave;i++){
+        for(const m of [...g.mobs])if(m.hp>0)g.hit(m,1e6);
+        g.tick(1/60,{});
+      }
+    }
+    assert.ok(sites.every(({x,y})=>x>=1005&&x<=6795&&y>=990&&y<=3489));
+    assert.ok(sites.some(o=>o.x<2300)&&sites.some(o=>o.x>5700));
+    assert.ok(sites.some(o=>o.y<1700)&&sites.some(o=>o.y>2700));
+  }
+  for(let z=1;z<=4;z++)formations(Game,z,3);
+  formations(Night,1,2);
+});
+
 test('三处安全区都能用真实移动指令走到扩大后的对角，不在旧边界停下',()=>{
   const {Game,fresh,dist}=app();
   const g=new Game(fresh(0),()=>{});
@@ -270,6 +293,25 @@ test('三处安全区都能用真实移动指令走到扩大后的对角，不�
       const state=g.session.snapshot();
       assert.deepEqual([state.player.x,state.player.y],[g.h.x,g.h.y]);
     }
+  }
+});
+
+test('桃林直线路径正中有树时，步行与跑步都能绕开树干后继续抵达目的地',()=>{
+  const {Game,fresh,dist}=app(),g=new Game(fresh(0),()=>{});
+  g.enter(11);
+  const trunks=g.landscape.trunks;
+  const tree=trunks.find(o=>o.x>1800&&o.x<6000&&o.y>1300&&o.y<3100&&
+    trunks.every(t=>t===o||dist(o,t)>235));
+  assert.ok(tree);
+  for(const run of [false,true]){
+    Object.assign(g.h,{x:tree.x-152,y:tree.y});
+    const dst={x:tree.x+152,y:tree.y};
+    assert.ok(g.session.send({type:'walk',area:g.session.area,...dst,run}));
+    for(let i=0;i<60*6&&g.goal;i++){
+      g.tick(1/60,{});
+      assert.ok(dist(tree,g.h)>=tree.r,'穿过树干');
+    }
+    assert.ok(dist(dst,g.h)<9,'绕行后未能到达');
   }
 });
 
@@ -302,6 +344,17 @@ test('八张区域图各有三处独立景点，近身才解锁，三景掉落�
   assert.equal(a.g.drops.list.length,0);
 });
 
+test('真实帧循环在 50 毫秒帧间隔下不因浮点余量打断寻路',()=>{
+  const a=app(),p=a.fresh(0);
+  Object.assign(p,{home:5,visited:[5]});a.start(p);
+  a.action('walk:11');
+  for(let i=1;i<=500&&a.g.z===5;i++){
+    a.frame(i*50);
+    if(a.g.z===5)assert.ok(a.g.goal,'寻路在第 '+i+' 帧中断');
+  }
+  assert.equal(a.g.z,11);
+});
+
 test('落霞岛与桃花林保留安全区进度，林间鹿、鸡、兔各自活动',()=>{
   const a=app(),p=a.fresh(0);
   Object.assign(p,{home:5,visited:[5]});a.start(p);
@@ -312,6 +365,8 @@ test('落霞岛与桃花林保留安全区进度，林间鹿、鸡、兔各自�
   for(let n=0;n<60*25&&g.z===5&&!a.panel;n++)g.tick(1/60,{});
   assert.equal(g.z,11);assert.equal(g.map.name,'桃花林');
   assert.equal(g.mobs.length,0);assert.equal(g.h.hp,g.s.hp);
+  assert.ok(g.landscape.trunks.length>0);
+  assert.equal(new Set(g.landscape.dust.map(o=>o.layer)).size,2);
   const before=g.animals.map(({x,y})=>({x,y}));
   advance(g,9);
   for(const npc of [17,18,19]){

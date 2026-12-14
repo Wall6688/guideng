@@ -33,7 +33,6 @@ const exe=process.env.LOCALAPPDATA+'/ms-playwright/chromium_headless_shell-1243/
        return draw(c,id,x,y,h,o)
      };
      const p=fresh(0);p.name='逐风';p.home=5;p.visited=[5];start(p);
-     window.spawn={x:g.h.x,y:g.h.y}
    });
    const reset=()=>page.evaluate(()=>{g.enter(5);frame(last+15)});
    const step=(n=1)=>page.evaluate(n=>{
@@ -81,11 +80,25 @@ const exe=process.env.LOCALAPPDATA+'/ms-playwright/chromium_headless_shell-1243/
    await step(7);assert.equal((await step()).speed,345);await page.keyboard.up('a');
    await key('Escape');await click('settings');await click('keyRun:0');
    assert.equal(await page.evaluate(()=>readKV('cfg').keyRun),false);
+   await click('rename');
+   const name=page.locator('#heroName');
+   await name.press('Control+a');await name.pressSequentially('wasd');
+   assert.equal(await name.inputValue(),'wasd');
+   await name.fill('落霞逐风');
+   await name.press('Enter');
+   assert.deepEqual(await page.evaluate(()=>[read(slot).name,panel,held.size]),['落霞逐风','settings',0]);
    await key('Escape');await key('Escape');
+   assert.equal((await step()).walk,false);
    await page.keyboard.down('d');assert.equal((await step(10)).speed,162);
-   await page.keyboard.down('Control');assert.equal((await step()).speed,345);
+   await page.keyboard.down('ControlLeft');assert.equal((await step()).speed,345);
    await page.keyboard.up('d');await page.keyboard.down('s');assert.equal((await step()).speed,345);
-   await page.keyboard.up('Control');assert.equal((await step()).speed,162);await page.keyboard.up('s');
+   await page.keyboard.up('ControlLeft');assert.equal((await step()).speed,162);await page.keyboard.up('s');
+   await page.keyboard.down('ControlRight');
+   for(const k of ['w','a','s','d']){
+     await page.keyboard.down(k);assert.equal((await step()).speed,345);
+     await page.keyboard.up(k)
+   }
+   await page.keyboard.up('ControlRight');
    await key('Shift');const dash=await step();assert.ok(dash.cd>0&&dash.dash>0);
    await reset();
    const radar=page.locator('#radar'),box=await radar.boundingBox();
@@ -120,6 +133,6 @@ const exe=process.env.LOCALAPPDATA+'/ms-playwright/chromium_headless_shell-1243/
      return count
    });
    assert.deepEqual(errors,[]);
-   console.log('PASS: mouse ground, NPC, enemy, loot, tap, hold, Ctrl, settings, Shift, radar, outfit and',count,'pose samples')
+   console.log('PASS: mouse ground, NPC, enemy, loot, tap, hold, Ctrl, settings, rename, Shift, radar, outfit and',count,'pose samples')
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

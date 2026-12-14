@@ -313,7 +313,7 @@ window.Actors = (() => {
   const steps=[1,2,3,2];
   // Articulated upright steps. Coordinates in the standing-frame crop describe
   // the knee and boot contours. Side profiles get a shaded far leg. Long robes
-  // with both boots hidden use the existing forward/back stepping poses.
+  // with both boots hidden use the existing rear-view stepping poses.
   const boots={
     h0e0:[[151,273,133,273,168,273,167,320,196,343,196,356,131,356,134,326]],
     h0se0:[[149,273,134,271,162,271,151,316,151,357,121,357,123,327],
@@ -365,11 +365,11 @@ window.Actors = (() => {
     const leg=(index)=>{
       const {x,y,boot}=legs[index],a=phase+index*Math.PI;
       const step=Math.cos(a),raised=Math.max(0,-Math.sin(a));
-      const angle=side?(diagonal?.36:.54)*step:.08*step;
+      const angle=(side?(diagonal?.35:.48):.08)*step;
       const depth=robe&&!side?(index?-.18:.18):0;
       // Keep the planted foot at ground level and lift only the returning leg.
       const stretch=(1-raised)*(1/Math.cos(angle)-1);
-      g.save();g.translate(x+step*(side?5:0),y-raised*15);
+      g.save();g.translate(x+step*(side?2:0),y-raised*(side?9:14)-(index&&robe?4:0));
       g.scale(1,1+stretch);
       if(depth)g.rotate(depth);
       g.rotate(-angle);g.drawImage(boot,-x,-y);g.restore()
@@ -463,7 +463,7 @@ window.Actors = (() => {
     const swing=hero&&Number.isFinite(o.gaitDistance)?o.gaitDistance*Math.PI/60:
       t*(hero?strolling?8.5:18:9.8)+seed;
     const breathe=t*2.7+seed;
-    const stride=walk?Math.abs(Math.sin(swing+(hero?.786:0))):0;
+    const stride=walk?Math.abs(Math.sin(swing+(hero&&!strolling?.786:0))):0;
     const thrust=atk>0?Math.sin(Math.PI*Math.sqrt(atk)):0;
     const pulse=.86+.14*Math.sin(t*3.8+seed);
     const alpha=g.globalAlpha;

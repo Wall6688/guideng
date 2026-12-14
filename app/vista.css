@@ -1,0 +1,19 @@
+#overlay:has(#vista){background:transparent;backdrop-filter:none}
+#stage:has(#vista) :is(#toast,#hud){visibility:hidden}
+#vista{
+  position:absolute;inset:0;cursor:grab;touch-action:none;
+  color:#f8ecd0;text-shadow:0 2px 3px #110b04,0 1px 7px #22180b;
+  background:radial-gradient(ellipse 430px 150px at top left,#151511b8,transparent),
+             radial-gradient(ellipse 640px 115px at bottom right,#151511d1,transparent)
+}
+#vista.moving{cursor:grabbing}
+#vista h2{
+  position:absolute;top:31px;left:42px;margin:0;color:#fff0cd;
+  font:32px/1.2 var(--pixel);letter-spacing:6px;pointer-events:none
+}
+#vista h2:before{
+  content:'';display:inline-block;width:10px;height:10px;
+  background:#be4535;border:2px solid #ffe1a8;transform:rotate(45deg);margin:0 18px 4px 0
+}
+#vista div{position:absolute;right:36px;bottom:17px;font:18px/42px var(--ui)}
+#vista .close{width:auto;height:auto;font:inherit;color:var(--bright);text-shadow:inherit}

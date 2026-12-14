@@ -45,7 +45,7 @@ function emit(k,v){
    case 'info':log(v.msg,v.color);break;
    case 'banner':banner(v);break;
    case 'enter':
-     closePanel();camera(g);makeHud();sound.scene(g.safe?'town':'field');if(v)sound.play('portal');break;
+     closePanel();camera(g);makeHud();sound.scene(g.z===11?'grove':g.safe?'town':'field');if(v&&v!==11)sound.play('portal');break;
    case 'open':action(v);break;
    case 'clear':showClear(v);break;
    case 'night':showNight(v);break;
@@ -277,6 +277,9 @@ function keydown(e){
  if(g&&!panel&&moveKeys.has(k))e.preventDefault();
  if(k==='Space'||k.startsWith('Arrow'))e.preventDefault();
  if(e.repeat)return;
+ if(k==='KeyV'&&g&&!g.dead&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(!panel||panel==='vista')){
+   e.preventDefault();return Vista.toggle()
+ }
  if(k==='Escape'){
    if(panel){const back=overlay.querySelector('.close');if(back)back.click();else if(panel==='intro')closePanel()}
    else if(g&&!g.dead){if(g.cleared)requestSettle();else pause()}
@@ -370,7 +373,7 @@ function frame(now){
  if(!g){
    if(!panel){ctx.drawImage(maps[5],0,0,W,H);weather(now*.001,-1,true)}
  }else if(!panel){
-   for(let t=dt;t>0&&!panel;t-=1/60){
+   for(let t=dt;t>1e-6&&!panel;t-=1/60){
      const step=Math.min(t,1/60);
      g.tick(step,movement(step))
    }

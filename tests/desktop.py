@@ -214,5 +214,21 @@ def exercise(tmp, build):
 
 if __name__ == "__main__":
     build = runpy.run_path(str(ROOT / "tools/build.py"))
-    with tempfile.TemporaryDirectory(prefix="guideng-desktop-") as name:
-        exercise(Path(name), build)
+    import time
+    sandbox = tempfile.TemporaryDirectory(prefix="guideng-desktop-")
+    try:
+        exercise(Path(sandbox.name), build)
+    finally:
+        # The last Chromium child can keep DLLs or locale data mapped after
+        # the parent exits. Retry only transient Windows file-sharing errors.
+        deadline = time.monotonic() + 45
+        delay = .10
+        while True:
+            try:
+                sandbox.cleanup()
+                break
+            except OSError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32, 145) or time.monotonic() >= deadline:
+                    raise
+                time.sleep(delay)
+                delay = min(2.0, delay * 2)

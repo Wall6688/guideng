@@ -36,7 +36,7 @@ function showTitle(){
  menu.innerHTML=`<div class="brand"><img src="art/logo.png" alt="归灯录"><span class="seal">志怪</span>
  <div class="brand-en">LANTERN'S RETURN</div></div>
  <nav class="menu-options">${opts.map(([k,n])=>btn(k,n,'',k==='loads'&&!slots().some(Boolean))).join('')}</nav>
- <div class="row between footer"><span>归灯录　·　v0.11.0</span><div class="row">${btn('mute',svg(cfg.mute?'mute':'audio'),'round',false,'aria-label="声音"')}${btn('full',svg('full'),'round',false,'aria-label="全屏"')}</div></div>`;
+ <div class="row between footer"><span>归灯录　·　v0.12.0</span><div class="row">${btn('mute',svg(cfg.mute?'mute':'audio'),'round',false,'aria-label="声音"')}${btn('full',svg('full'),'round',false,'aria-label="全屏"')}</div></div>`;
  selectMenu(0)
 }
 function selectMenu(i){
@@ -66,7 +66,7 @@ function showJobs(){
  <div class="row between"><div class="row"><span class="sub">难度</span>${['闲游','入阵'].map((k,i)=>box('diff:'+i,k,diff===i?'chosen':'')).join('')}<small>${diff?'标准伤害，注意闪避':'受到的伤害降低 32%'}</small></div>${box('begin','点灯入世','primary wide')}</div>`,1140,'close',inputName(proposedName))
 }
 function showIntro(){
- modal('intro','',`<div class="center"><p class="chapter">序　·　落霞岛</p><h1 style="margin:15px 0">海上来客</h1><p class="story">${g.p.name}，你在潮声中醒来。手里攥着一封浸湿的信。<br>“栖灯镇新添了一口人，今夜却少了四个名字。”</p><hr><div class="help grid" style="text-align:left"><span class="gold">出村</span><p>沿路标去桃花林，按 M 查看舆图。</p><span class="gold">移动</span><p>左键走，右键跑。点按 WASD 微调，按住${cfg.keyRun?'跑':'走'}，Ctrl 强制跑。</p><span class="gold">战斗</span><p>按住空格追击，Q、E、T 出招。Shift 闪避，R 服药。</p><span class="gold">拾取</span><p>走上地面的物品才会拾取。B 换装，K 修炼武学。</p></div><div class="row mid" style="margin-top:29px">${box('map','查看舆图')}${box('close','踏入落霞岛','primary wide')}</div></div>`,856,null)
+ modal('intro','',`<div class="center"><p class="chapter">序　·　落霞岛</p><h1 style="margin:15px 0">海上来客</h1><p class="story">${g.p.name}，你在潮声中醒来。手里攥着一封浸湿的信。<br>“栖灯镇新添了一口人，今夜却少了四个名字。”</p><hr><div class="help grid" style="text-align:left"><span class="gold">出村</span><p>往村东去桃花林。M 看舆图，V 俯瞰赏景。</p><span class="gold">移动</span><p>左键走，右键跑。点按 WASD 微调，按住${cfg.keyRun?'跑':'走'}，Ctrl 强制跑。</p><span class="gold">战斗</span><p>按住空格追击，Q、E、T 出招。Shift 闪避，R 服药。</p><span class="gold">拾取</span><p>走上地面的物品才会拾取。B 换装，K 修炼武学。</p></div><div class="row mid" style="margin-top:29px">${box('map','查看舆图')}${box('close','踏入落霞岛','primary wide')}</div></div>`,856,null)
 }
 const equipIcon=(item)=>item.slot?item.slot+17:15+g.p.job;
 function equipmentIcon(a,size){
@@ -139,7 +139,7 @@ function showBook(i=0){
  modal('book','归灯簿',`<div class="row" style="margin-bottom:21px">${['名帖','命印与加护','生平与招式','灯匣','悬赏'].map((k,n)=>box('tab:'+n,k,i===n?'chosen':'')).join('')}</div><div class="journal">${i===3||i===4?questText(i===4):body}</div>`,932)
 }
 function showHelp(back='close'){
- const rows=[['左键 / 右键','左键走，右键跑。点敌人追击，点地面停止追击。'],['W A S D / 方向键','点按微调，长按'+(cfg.keyRun?'跑':'走')+'。按住 Ctrl 强制跑，设置中可改默认步态。'],['小地图','左键查看舆图，右键跑向图中位置。'],['按住空格','持续追击最近敌人，移动时也能出招。'],['Q　/　E　/　T','施放职业技能，T 对应战吼、护盾或治疗。'],['K','升级招式，三重选分支。安全区可免费重修。'],['Shift','向移动方向或指针闪避。避开红圈和飞弹。'],['R　/　F','服药 / 走向最近的交互点。'],['B　/　M　/　J','行囊与强化 / 世界舆图 / 归灯簿。'],['Esc　/　F11','暂停或返回 / 切换全屏。'],['破阵','扫清三阵妖邪，击败首领，选取命印。'],['拾取','踩上物品才会入袋。点物品可走过去，L 切换标签。满包时先整理。清场后按 Enter 结算。']];
+ const rows=[['左键 / 右键','左键走，右键跑。点敌人追击，点地面停止追击。'],['W A S D / 方向键','点按微调，长按'+(cfg.keyRun?'跑':'走')+'。按住 Ctrl 强制跑，设置中可改默认步态。'],['小地图','左键查看舆图，右键跑向图中位置。按 V 赏景。'],['按住空格','持续追击最近敌人，移动时也能出招。'],['Q　/　E　/　T','施放职业技能，T 对应战吼、护盾或治疗。'],['K','升级招式，三重选分支。安全区可免费重修。'],['Shift','向移动方向或指针闪避。避开红圈和飞弹。'],['R　/　F','服药 / 走向最近的交互点。'],['B　/　M　/　J','行囊与强化 / 世界舆图 / 归灯簿。'],['Esc　/　F11','暂停或返回 / 切换全屏。'],['破阵','扫清三阵妖邪，击败首领，选取命印。'],['拾取','踩上物品才会入袋。点物品可走过去，L 切换标签。满包时先整理。清场后按 Enter 结算。']];
  modal('help','操作指南',`<div class="grid help">${rows.map(([k,v])=>`<b class="gold">${k}</b><p>${v}</p>`).join('')}</div><hr><p class="sub center">回村或回镇时补足五份药。离开战区保留装备、经验与铜钱，阵次重置。</p>`,914,back)
 }
 function showSettings(back='close'){
@@ -184,7 +184,7 @@ function makeHud(){
  <div class="row between"><b class="song gold">${p.name}</b><span id="gold"></span></div>
  <div class="gauge"><i id="hp"></i><em id="health"></em></div><div class="gauge xp"><i id="xp"></i></div></div></div>
  <div id="bossbar" class="bossbar" hidden><h2 id="bossname"></h2><div class="gauge"><i id="bhp"></i><em id="bossnum"></em></div></div>
- <button class="mapbox" data-act="map" title="左键查看舆图，右键跑到指定位置"><canvas width="250" height="141" id="radar"></canvas><span>${g.map.name}　M</span></button>
+ <button class="mapbox" data-act="map" title="左键查看舆图，右键跑到指定位置"><canvas width="250" height="141" id="radar"></canvas><span>${g.map.name}　M　·　V 赏景</span></button>
  <button class="objective" data-act="${g.chapter?'track':'map'}" id="objective"></button>
  <div id="log"></div><div class="skills row">${[j*5,j*5+1,j*5+2,3,4,Arts.icons[j]].map((id,i)=>btn('cast:'+i,`${ic(id,62)}<em id="cd${i}"></em>${i===4?'<strong id="pots"></strong>':''}<kbd>${keysName[i]}</kbd>`,'skill',false,`data-skill="${i}" aria-label="${[...jobs[j].skills,...sharedSkills,Arts.extras[j]][i][0]}"`)).join('')}</div>
  <div class="row utilities">${[['arts',14,'武学 K'],['bag',23,'行囊 B'],['book',24,'灯簿 J'],g.z===11?['sights',12,'寻景']:!g.safe?['return',13,'回城']:['shop',9,'货摊'],['pause',-1,'暂停']].map(([k,i,n])=>btn(k,(i===-1?`<i class="cog">${svg('settings')}</i>`:ic(i,53))+n+(k==='bag'?'<sup id="badge"></sup>':k==='arts'?'<sup id="training"></sup>':''),'util')).join('')}</div>`;

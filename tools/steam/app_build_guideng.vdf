@@ -1,9 +1,9 @@
 "AppBuild"
 {
     "AppID"       "<APP_ID>"
-    "Desc"        "Guideng 0.11.0 Windows x64"
+    "Desc"        "Guideng 0.12.0 Windows x64"
     "Preview"     "1"
-    "ContentRoot" "..\..\dist\v0.11.0\Guideng"
+    "ContentRoot" "..\..\dist\v0.12.0\Guideng"
     "BuildOutput" "..\..\dist\steam-output"
     "Depots"
     {

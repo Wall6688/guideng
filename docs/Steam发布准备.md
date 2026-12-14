@@ -1,6 +1,6 @@
 # 《归灯录》Steam 发布准备
 
-Windows x64 · 0.10.0 · 2026 年 12 月 14 日核对
+Windows x64 · 0.12.0 · 2026 年 12 月 14 日核对
 
 本稿供发行负责人填写 Steamworks、安排测试及送审使用。已准备本地打包工具和单 Depot 预览模板。未操作 Steamworks 后台，未上传构建、送审或发布。以下素材尺寸和时限依照核对日的 Steamworks 公开文档，实际状态以本应用的发行核对清单为准。
 
@@ -18,7 +18,7 @@ Windows x64 · 0.10.0 · 2026 年 12 月 14 日核对
 
 **从渔村走到雪岭**
 
-在棠湾村写下自己的名字，沿晴沙滩迈出第一步。在五处野外追踪头领，经过石桥原，穿过丹枫谷和霜岭驿，最终抵达烬海古道。走过的路会记在舆图上，往后可以搭驿路直达。
+在落霞岛写下自己的名字。沿村东的小径穿进桃花林，放轻脚步走近鹿群，再去晴沙滩听潮。在五处野外追踪头领，经过石桥原，穿过丹枫谷和霜岭驿，最终抵达烬海古道。走过的路会记在舆图上，往后可以搭驿路直达。
 
 **三种行当，三种破阵法**
 
@@ -81,9 +81,9 @@ Offline single-player with keyboard and mouse. Three local save slots. Loading r
 
 **送审备注草案**
 
-> 选择“初入江湖”创建并命名角色。点击右侧“初行”走到晴沙滩，按 M 选纸衣巷并进入秘境。在第一章纸衣巷即可看到纸人、鬼灯、即时战斗和角色倒地表现。后续章节涉及亡者、战争、亲人失散和婴儿生死的文字叙事。战斗包含闪电、法术闪光和震屏，设置中可关闭震屏。按 J 可查阅已解锁的名帖和残页。每章击败五名妖邪后，在首领倒下前打开灯匣，同一周目收齐四张残页后可查看第三个结局选项。任一结局后，渡口开放百鬼长夜。
+> 选择“初入江湖”创建并命名角色。点击右侧“初行 · 桃花林”出村，进入林中后再点右侧的“桃花林 · 寻景”前往晴沙滩，按 M 选纸衣巷并进入秘境。在第一章纸衣巷即可看到纸人、鬼灯、即时战斗和角色倒地表现。后续章节涉及亡者、战争、亲人失散和婴儿生死的文字叙事。战斗包含闪电、法术闪光和震屏，设置中可关闭震屏。按 J 可查阅已解锁的名帖和残页。每章击败五名妖邪后，在首领倒下前打开灯匣，同一周目收齐四张残页后可查看第三个结局选项。任一结局后，渡口开放百鬼长夜。
 
-发行人需按最终版本确认暴力、恐怖、死亡等题材的实际呈现程度，核对 AI 内容和素材授权，再提交调查。程序控制的怪物、随机掉装和 Web Audio 乐谱合成均未在运行时使用生成式模型。若更换素材、添加配音或引入模型，重新核对披露范围。保留[新增地图美术记录](九川美术生成记录.md)、[字体说明](字体授权.md)、素材来源与授权凭据、发行包内的 Electron 和 Chromium 许可文件。
+发行人需按最终版本确认暴力、恐怖、死亡等题材的实际呈现程度，核对 AI 内容和素材授权，再提交调查。程序控制的怪物、随机掉装和 Web Audio 乐谱合成均未在运行时使用生成式模型。若更换素材、添加配音或引入模型，重新核对披露范围。保留[新增地图美术记录](九川美术生成记录.md)、[桃花林取景与素材记录](落霞岛与桃花林.md)、[字体说明](字体授权.md)、素材来源与授权凭据、发行包内的 Electron 和 Chromium 许可文件。
 
 ## 三、商店素材交付规格
 
@@ -104,21 +104,23 @@ Offline single-player with keyboard and mouse. Three local save slots. Loading r
 
 基础宣传图仅放游戏美术、产品名与正式副标题，移除版本号、宣传口号、销量、优惠及引导购买文字。详见 [图像资产规则](https://partner.steamgames.com/doc/store/assets/rules?l=schinese)。
 
-**实机截图**至少五张，宽高比 16∶9，最低 1920 × 1080。建议依次展示纸衣巷横斩、栖鹿林冰封、折戟关灵狼、无常殿首领红圈和百鬼长夜异象。保留实际 HUD，避开结局剧透与后加营销文字。按内容逐张标注年龄适宜性。测试用低分辨率截图单独保留，提交时使用目标尺寸的真实游戏画面。详见 [截图要求](https://partner.steamgames.com/doc/store/assets/standard?l=schinese)。
+**实机截图**至少五张，宽高比 16∶9，最低 1920 × 1080。建议依次展示桃花林漫步、纸衣巷横斩、栖鹿林冰封、折戟关灵狼、无常殿首领红圈和百鬼长夜异象。保留实际 HUD，避开结局剧透与后加营销文字。按内容逐张标注年龄适宜性。测试用低分辨率截图单独保留，提交时使用目标尺寸的真实游戏画面。详见 [截图要求](https://partner.steamgames.com/doc/store/assets/standard?l=schinese)。
 
 **玩法宣传片**至少一支，标为“玩法展示”，转码完成后选为商店可见。建议 MP4、H.264、AAC 立体声、1920 × 1080、30 或 60 fps、视频码率至少 5000 kbps。前几秒直接展示追击与闪避，再切换三种行当，展示套装、首领与长夜选加护。不要在片中承诺未实现的功能。转码期间无法发行。参见 [宣传片规格](https://partner.steamgames.com/doc/store/trailer?l=schinese) 和 [生成版本审核要求](https://partner.steamgames.com/doc/store/review_process?l=schinese)。
 
+本地备有 玩法演示 `steam/Guideng-Gameplay-v0.12.0.mp4` 和 落霞岛至桃花林实机 `steam/Luoxia-Grove.mp4`。均使用固定步长录制，需另行测试目标设备的实时帧率。
+
 ## 四、Windows 生成版本与 SteamPipe
 
-1. 在项目根目录运行 `python tools/build.py`，确认 `dist/v0.10.0/Guideng/归灯录.exe`、`resources/app`、语言文件、运行库、`LICENSE` 和 `LICENSES.chromium.html` 均在安装树中。保留 ZIP 的 SHA-256 和构建日期供内部复核。
+1. 在项目根目录运行 `python tools/build.py`，确认 `dist/v0.12.0/Guideng/归灯录.exe`、`resources/app`、语言文件、运行库、`LICENSE` 和 `LICENSES.chromium.html` 均在安装树中。保留 ZIP 的 SHA-256 和构建日期供内部复核。
 2. 由具备权限的发行人员在后台创建或确认 Windows Depot，加入 Developer Comp 和商店程序包。安装目录建议 `Guideng`，Windows 启动项填 `归灯录.exe`，无额外启动参数。先在测试分支确认中文文件名能从 Steam 库直接启动。
-3. 复制 [单 Depot 构建模板](../tools/steam/app_build_guideng.vdf) 到同目录的私有工作副本，换入后台分配的 `<APP_ID>` 和 `<WINDOWS_DEPOT_ID>`。若移到其他目录，同步修正根路径和输出路径。脚本仅递归映射 `dist/v0.10.0/Guideng` 内的文件到 Depot 根目录，预览日志放在 `dist/steam-output`。避免将 ZIP、测试资料、原始素材、账号或存档混入安装树。
+3. 复制 [单 Depot 构建模板](../tools/steam/app_build_guideng.vdf) 到同目录的私有工作副本，换入后台分配的 `<APP_ID>` 和 `<WINDOWS_DEPOT_ID>`。若移到其他目录，同步修正根路径和输出路径。脚本仅递归映射 `dist/v0.12.0/Guideng` 内的文件到 Depot 根目录，预览日志放在 `dist/steam-output`。避免将 ZIP、测试资料、原始素材、账号或存档混入安装树。
 4. 模板保留 `Preview = 1`，没有 `SetLive`。具备权限的操作员在自己的 SteamCMD 会话中对工作副本执行 `run_app_build`，先核对日志和文件清单。预览不上传游戏内容。实际上传需另行取得发行授权，在工作副本中移除 `Preview` 行，重新执行并记录 BuildID。不要将密码、验证码或登录令牌写进模板。参见 [SteamPipe 上传与脚本字段](https://partner.steamgames.com/doc/sdk/uploading?l=schinese)。
 5. 先用测试分支安装，确认文件与构建清单一致。送审前由授权人将候选 BuildID 设为 `default` 分支上线版本，并发布待处理的 Steamworks 配置。审核使用默认分支。参见 [Steam 生成版本核对清单](https://partner.steamgames.com/doc/store/review_process?l=schinese)。
 
 ## 五、发布前验收
 
-- [ ] 在项目根目录分别执行 `node tests/loot.test.cjs`、`node tests/combat.test.cjs`、`node tests/quests.test.cjs`、`node tests/night.test.cjs`、`node tests/arts.test.cjs`、`node tests/drops.test.cjs`、`node tests/outfit.cjs` 和 `python tests/desktop.py`。桌面测试使用隐藏窗口、静音、软件渲染和隔离存档，仅供流程回归。
+- [ ] 在项目根目录分别执行 `node tests/loot.test.cjs`、`node tests/combat.test.cjs`、`node tests/quests.test.cjs`、`node tests/night.test.cjs`、`node tests/arts.test.cjs`、`node tests/drops.test.cjs`、`node tests/outfit.cjs`、`node tests/landscape.cjs`、`node tests/gait.cjs` 和 `python tests/desktop.py`。桌面测试使用隐藏窗口、静音、软件渲染和隔离存档，仅供流程回归。
 - [ ] 用干净的 Windows 设备从 Steam 安装。验证首次启动、中文路径、普通用户权限、全屏切换、切换应用后暂停、重新聚焦、断网游玩、退出和重新安装。记录实际机器配置与帧率，确认简体中文字形正常。
 - [ ] 在目标硬件上验证真实显卡、扬声器、音乐与音效滑块、静音和关闭震屏。测试密集怪群、首领连招、长夜高层与低配置的帧率和内存变化。
 - [ ] 三种行当各开一档，分别验证战斗、换装、强化、满包处理、商店、死亡和重启。旧存档升级后核对等级、命印、锁定装备、已读残页与最高层。桌面配置目录为 `%APPDATA%\Guideng`，应用使用 `guideng://game` 的本地存储。测试前备份，勿用个人存档做覆盖测试。

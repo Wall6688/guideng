@@ -310,7 +310,7 @@ class Game{
    }else this.emit('open',a.action)
  }
  tick(dt,input){
-   if(this.dead)return;
+   if(this.dead||dt<1e-6)return;
    this.t+=dt;this.p.time+=dt;if(this.z&&!this.cleared)this.run.time+=dt;
    const h=this.h,p=this.p;
    this.impact=Math.max(0,this.impact-28*dt);
@@ -334,7 +334,7 @@ class Game{
         const step=Scape.steer(this.landscape,h,a,len,to);
         a=step.angle;len=step.len;
      }
-     move(h,a,len,run)
+     move(h,a,len,run);return len
    };
    if(v!=null){this.goal=null;this.auto=false;this.target=null}
    if(this.target?.hp<=0)this.target=null;
@@ -347,7 +347,7 @@ class Game{
      else if(this.goal){
        const g=this.goal,dd=dist(h,g);
        if(dd<(g.action?120:8)){this.goal=null;if(g.action){this.interact(g);return}}
-       else {stride(dir(h,g),Math.min(dd,sp*dt),g);if(!h.walk)this.goal=null}
+       else if(stride(dir(h,g),Math.min(dd,sp*dt),g)===0)this.goal=null;
      }else if(attack&&a&&dist(h,a)>range)stride(dir(h,a),sp*dt,a);
      if(attack&&a&&dist(h,a)<=range+8)this.use(0,a)
    }

@@ -296,6 +296,16 @@
       [36, [0, 62, 1.8], [2, 60, .7], [3, 57, 1.1]],
       [38, [0, 50, 3.5]]
     ] },
+    grove: { bpm: 72, bars: [
+      [38,[.5,69,1.55],[2.3,74,1.55,-104]],
+      [43,[.5,76,.88],[1.5,74,.75],[2.5,69,1.42]],
+      [41,[1,67,1.14],[2.5,65,1.5]],
+      [38,[.5,62,2.4,38]],
+      [43,[0,67,.6],[.75,69,1.35],[2.5,74,1.56,-52]],
+      [45,[.25,76,1.5],[2,81,1.7]],
+      [41,[.5,79,1],[1.5,76,.56],[2.25,74,1]],
+      [38,[0,69,2.3,-42]]
+    ] },
     town: { bpm: 79, bars: [
       [41, [0, 65, 1], [1.5, 67, .5], [2, 69, 1.7]],
       [36, [0, 72, .89], [1, 69, .6], [2, 67, 1.6, 55]],
@@ -355,8 +365,20 @@
     const [root, ...melody] = notes;
     const bus = track, i = index % scores[name].bars.length;
     const repeat = Math.floor(index / scores[name].bars.length);
-    const battle = name === 'boss', village = name === 'town', mist = name === 'field';
+    const battle = name === 'boss', village = name === 'town'||name === 'grove', mist = name === 'field';
     const at = n => t + n * beat;
+    if(name==='grove'){
+      // Light canopy rustle and alternating distant birds. The old track fades
+      // completely when the player leaves the grove.
+      wind(bus,t,5.6,510,1350,.62,.061,2.35,i%2?.53:-.53,true);
+      wind(bus,t+.4,3.2,2400,850,.94,.025,1.24,-.22,true);
+      if(i%3===0){
+        const pan=i%2?-.54:.54,bird=t+.78;
+        tone(bus,bird,.17,1640,2610,.018,.036,pan);
+        tone(bus,bird+.19,.13,2420,1920,.015,.022,pan);
+        tone(bus,bird+.45,.19,1900,2680,.013,.035,pan);
+      }
+    }
     const phrase = Math.floor(i / 4);
     const breath = battle ? phrase === 2 : name === 'ending' ? phrase !== 1 :
       village ? phrase === 2 || (repeat % 2 && phrase === 0) :

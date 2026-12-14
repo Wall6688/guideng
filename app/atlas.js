@@ -59,9 +59,9 @@ function sights(){
  const position=o=>`style="left:${o.x*100/MW}%;top:${o.y*100/MH}%"`;
  const bearing=o=>['东','东南','南','西南','西','西北','北','东北'][(Math.round(dir(g.h,o)*4/Math.PI)+8)%8];
  const pins=places.map(o=>btn('scenic:'+o.scenic,
-   `<i></i><span>${o.title}</span>`,'pin view '+(o.seen?'visited':''),false,position(o))).join('');
- const roads=g.points.filter(o=>o.to!=null).map(o=>btn('walk:'+o.to,Land.get(o.to).name,
-   'local-road',false,position(o))).join('');
+   `<i></i><span>${o.title}</span>`,'pin view '+(o.seen?'visited ':'')+(o.y<MH/2?'north':'south'),false,position(o))).join('');
+ const roads=g.points.filter(o=>o.to!=null).map(o=>btn('walk:'+o.to,
+   `<span>${Land.get(o.to).name}</span>`,'local-road '+(o.x<MW/2?'west':'east'),false,position(o))).join('');
  const list=places.map(o=>btn('scenic:'+o.scenic,`
    <div class="row between"><h3>${o.title}</h3><span class="${o.seen?'jade':'gold'}">${o.seen?'已游':'未游'}</span></div>
    <p>${o.seen?o.line:dist(g.h,o)<132?'已到附近，点击记下这处风景。':'在你'+bearing(o)+'面，点击寻路前往。'}</p>
@@ -69,13 +69,15 @@ function sights(){
  modal('sights',g.map.name+' · 寻景',`
    <div class="row local-layout">
      <div class="local-land" style="background-image:url(art/${g.z}.png)">
-      <div class="local-limits"></div>${roads}${pins}<i class="location" ${position(g.h)}></i>
+      <canvas id="localTerrain" width="1530" height="862"></canvas><div class="local-limits"></div>${roads}${pins}<i class="location" ${position(g.h)}></i>
       <div class="map-legend">● 当前位置　 <span class="jade">◆ 已游</span>　◇ 未游　 ·　虚线内可通行</div>
      </div>
      <div class="column grow">${list}</div>
    </div>
    <div class="row between" style="margin-top:22px"><small>初访有铜钱，游遍本地三景另得一件装备。走到物品上拾取。</small>${box('map','九川舆图')}</div>`,
-   1230,'close',`<span class="gold">本地 ${visited} / 3　·　九川 ${g.p.shrines.length} / ${Object.keys(Land.views).length*3}</span>`)
+   1230,'close',`<span class="gold">本地 ${visited} / 3　·　九川 ${g.p.shrines.length} / ${Object.keys(Land.views).length*3}</span>`);
+ const el=$('localTerrain');
+ if(el&&g.landscape)Scape.radar(el.getContext('2d'),g,el.width,el.height)
 }
 function visitScenic(index){
  const o=g.points.find(v=>v.scenic===index);
@@ -138,7 +140,7 @@ function displayObjective(){
 function arrival(z){
  if(g.chapter)return;
  if(g.wild)log('野外 · 击杀六只野怪引出头领，战利品需踩取','#ffe8b0');
- else if(z===11)log('微风过处，落英如雨。按 M 可寻访林间三景。','#ffdbdd');
+ else if(z===11)log('落英如雨。按 M 寻访林间三景。','#ffdbdd');
  else log(z===5?'往东可入桃花林，东南海路通往晴沙滩。':'点击路标出城，或按 M 查看舆图。','#ffe4a7')
 }
 function requestSettle(){

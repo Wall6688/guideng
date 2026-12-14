@@ -1,6 +1,6 @@
 'use strict';
 const cv=document.getElementById('scene'),ctx=cv.getContext('2d'),TAU=Math.PI*2;
-const maps=['0','1','2','3','4','cover','icons','portraits','logo','town','5','6','7','8','9','10','fauna','relics','atlas','11','trees','animals','wild','city'].map(n=>{const i=new Image();i.src='art/'+n+'.png';return i});
+const maps=['0','1','2','3','4','cover','icons','portraits','logo','town','5','6','7','8','9','10','fauna','relics','atlas','11','trees','animals','wild','city','hamlet','orchard','sward'].map(n=>{const i=new Image();i.src='art/'+n+'.png';return i});
 const terrain=z=>maps[z===11?19:z>=5?z+5:z];
 const artReady=Promise.all([document.fonts.load('24px "Guideng Pixel"','归灯录'),...maps.map(i=>i.decode()),Actors.ready]);
 const cam={x:0,y:0};
@@ -50,8 +50,8 @@ function prop(i,x,y,h){
  ctx.drawImage(maps[9],sx,sy,sw,sh,x-w/2,y-h,w,h)
 }
 function pointDraw(o,g){
- const {x,y,action:k}=o,t=g.t,v=Math.sin(t*2.6),close=dist(g.h,o)<142;
- const c=o.scenic!=null?(o.seen?'#8fede4':'#ffe08f'):k==='map'?'#80ffdc':'#ffc367';
+ const {x,y,action:k}=o,t=g.t,v=Math.sin(t*2.6);
+ const c=pointColor(o);
  let height=123;
  if(o.scenic!=null){
    height=124;glow(x,y-64,80,o.seen?'#54fff98a':'#ffb64c90');
@@ -68,7 +68,9 @@ function pointDraw(o,g){
  }else if(k==='letters'){
    height=99;glow(x,y-50,85,'#74ffcb5b');prop(3,x,y+v*5,height)
  }else if(k==='bag'){
-   height=162;prop(1,x+66,y-15,159);prop(4,x-33,y,117)
+   height=g.z===5?124:162;
+   if(g.z!==5)prop(1,x+66,y-15,159);
+   prop(4,x-26,y,117)
  }else{
    ctx.save();ctx.globalCompositeOperation='lighter';
    const r=k==='map'?96:67;
@@ -86,7 +88,15 @@ function pointDraw(o,g){
      glow(0,0,76,c+'77');ctx.restore()
    }
  }
- const yy=y-height-24;
+ return height
+}
+function pointColor(o){
+ return o.scenic!=null?(o.seen?'#8fede4':'#ffe08f'):o.action==='map'?'#80ffdc':'#ffc367'
+}
+function pointLabel(o,g,height){
+ const {x,y,action:k}=o,close=dist(g.h,o)<142,c=pointColor(o);
+ let yy=y-height-24;
+ if(Math.abs(g.h.x-x)<155&&yy>g.h.y-g.h.ht-57&&yy<g.h.y+19)yy=g.h.y-g.h.ht-61;
  const label=(close?'F  ':'')+o.name+(k==='chest'&&g.run.kills<5?' '+g.run.kills+'/5':'');
  ctx.font='22px "Guideng Pixel","Microsoft YaHei",sans-serif';const w=ctx.measureText(label).width+34;
  const bg=ctx.createLinearGradient(x-w*.64,0,x+w*.64,0);
@@ -195,6 +205,18 @@ const scenery=[
  [[8,588,509,120],[8,1399,332,153],[8,2213,861,147],[8,1078,1216,110]],
  [[7,1402,388,185],[7,1112,388,185],[8,212,861,175],[8,2293,1089,192]]
 ].map(list=>list.map(([i,x,y,ht])=>({i,x:x+OX,y:y+OY,ht})));
+// Each tint covers the entire screen. Resample it only when the light or
+// display mode changes, then composite without per-frame interpolation.
+let tintSource=null,tint=null;
+function applyTint(c,src){
+ if(tintSource!==src||tint.width!==cv.width||tint.height!==cv.height){
+   tintSource=src;
+   tint??=document.createElement('canvas');
+   tint.width=cv.width;tint.height=cv.height;
+   tint.getContext('2d').drawImage(src,0,0,cv.width,cv.height)
+ }
+ c.save();c.resetTransform();c.drawImage(tint,0,0);c.restore()
+}
 function world(g,hover,shake){
  const c=ctx,h=g.h,t=g.t;c.save();const d=shake?g.impact:0,zoom=cv.width/W;
  const sx=Math.round(zoom*(cam.x+rand(-d,d))),sy=Math.round(zoom*(cam.y+rand(-d,d)));
@@ -209,8 +231,8 @@ function world(g,hover,shake){
  }
  if(g.goal&&!g.goal.action)glyph(g.goal.x,g.goal.y,26+4*Math.sin(t*10),'#ffda90',t);
  const vis=a=>a&&Math.abs(a.x-cam.x-W/2)<W*.5+350&&a.y>cam.y-100&&a.y<cam.y+H+(a.ht||270)+90;
+ const labels=[];
  const all=[h,...g.mobs,...g.points,...g.animals,...(scenery[g.z]||[]),...g.landscape.props,g.pet,g.twin].filter(vis).sort((a,b)=>a.y-b.y);
- Scape.shadows(c,g,all);
  Scape.petals(c,g,0);
  for(const m of all){
    if(m.art){Scape.scenery(c,g,m);continue}
@@ -219,7 +241,7 @@ function world(g,hover,shake){
      c.save();if(Math.abs(h.x-m.x)<m.ht*.44&&h.y<m.y&&h.y>m.y-m.ht)c.globalAlpha=.36;
      prop(m.i,m.x,m.y,m.ht);c.restore();continue
    }
-   if(m.action){pointDraw(m,g);continue}
+   if(m.action){labels.push([m,pointDraw(m,g)]);continue}
    if(m===h){
      ring(m.x,m.y,42,'#f9e8ab98',2,.39);
      if(m.immune>.2)glow(m.x,m.y-54,93,'#80ffe488')
@@ -230,6 +252,8 @@ function world(g,hover,shake){
    }
    actor(m,t)
  }
+ // Apply the canopy to residents and their stalls, leaving directions legible.
+ for(const [o,height] of labels)pointLabel(o,g,height);
  g.drops.draw(c);
  for(const a of g.mobs)if(vis(a))bar(a,g,hover);
  txt(g.p.name,h.x,h.y-h.ht-(g.safe?16:27),22,'#fff4bc');
@@ -243,7 +267,7 @@ function world(g,hover,shake){
  for(const e of g.effects)effect(e,t);
  Scape.petals(c,g,1);
  c.restore();if(g.z!==11)weather(t,g.z,false);
- c.drawImage(shades[h.hp/g.s.hp<.3?1:0],0,0)
+ applyTint(c,g.z===11?Scape.atmosphere():shades[h.hp/g.s.hp<.3?1:0])
 }
 function radar(el,g){
  const c=el.getContext('2d'),w=el.width,h=el.height;

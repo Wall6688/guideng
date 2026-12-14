@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落霞岛 · 两次春日漫游</title>
+<style>
+@font-face{font-family:pixel;src:url(../app/fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#ebdec8;background:#161813;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(94vw,1440px,142vh);padding:3vh 0}
+header,footer,nav{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font:normal clamp(22px,2.4vw,34px) pixel,"Microsoft YaHei",sans-serif;margin:0;letter-spacing:.12em}
+a,button{color:#deb988;cursor:pointer;text-decoration:none}
+button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:.42em .1em}
+button[aria-pressed=true]{color:#fff6e4;border-color:#f2949a}
+button:hover,a:hover{color:#fff5df}
+section{position:relative;aspect-ratio:16/9;overflow:hidden;margin:2.3vh 0 1.6vh;isolation:isolate;--p:38%;border:1px solid #685340}
+img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+i{position:absolute;left:var(--p);top:0;bottom:0;border-left:2px solid #faf0d5;filter:drop-shadow(0 2px 4px #0009)}
+i:after{content:'‹　›';position:absolute;top:50%;transform:translate(-51%,-50%);display:grid;place-items:center;height:40px;width:40px;border-radius:50%;background:#fff2db;color:#4b3726;font:bold 17px sans-serif}
+input{inset:0;position:absolute;cursor:ew-resize;opacity:0;width:100%;height:100%;margin:0;touch-action:pan-y}
+section:focus-within{outline:2px solid #f0a594}
+p{margin:0}
+#note{color:#d4c4ae}
+small{color:#c4a984}
+@media(max-width:840px){nav{gap:.75em}main{width:96vw}header,footer{gap:.5em}body{font-size:13px}}
+</style>
+<main>
+<header><h1>归灯录　·　落霞岛</h1><nav aria-label="取景位置">
+<button aria-pressed="true">村心</button><button>入林</button><button>花间小径</button><button>林深处</button>
+</nav></header>
+<section><img id="now" alt="新版实景"><img id="old" alt="前版实景"><i></i>
+<input aria-label="左右拖动对比前后两版画面" type="range" min="0" max="100" value="38"></section>
+<footer><small>左侧 0.11　·　拖动分界线　·　右侧 0.12</small>
+<nav><a href="screens/32-island.jpg">俯瞰全村 ↗</a><a href="screens/34-forest.jpg">俯瞰桃林 ↗</a><a href="../steam/Luoxia-Grove.mp4">看实机漫游 ↗</a></nav></footer>
+<p id="note" aria-live="polite"></p>
+</main>
+<script>
+const place=['16-island','17-peach-grove','18-path','19-breeze'];
+const notes=['石台上的老桃树是村心。药铺、铁匠棚和草屋沿着土路分布，往东走过门楼就是桃花林。','桃树高低错开，白花里夹着深红，土路在鹿群旁分岔。','树下的草石、篱笆和花瓣都能作为路标。慢步靠近树干，枝叶会让出视线。','林子里穿插着竹丛与小亭，沿山径可以找到听鹿坡、绯霞陌和卧兔溪。'];
+const buttons=[...document.querySelectorAll('button')],slider=document.querySelector('input');
+function select(i){
+ document.getElementById('old').src='screens/before-'+(i+1)+'.jpg';
+ document.getElementById('now').src='../steam/screenshots/'+place[i]+'.jpg';
+ document.getElementById('note').textContent=notes[i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+slider.oninput=()=>slider.parentElement.style.setProperty('--p',slider.value+'%');
+select(0)
+</script></html>

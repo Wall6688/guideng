@@ -68,10 +68,10 @@ const Land=(()=>{
    }
  }
  function grove(G){
-   G.h.x=3860;G.h.y=2200;G.points=[];
+   G.h.x=3680;G.h.y=2150;G.points=[];
    animals(G,[
-     [17,3810,2080],[17,4030,2210],[18,3370,2380],[18,3480,2460],[19,3750,2360],[19,4080,2405],
-     [17,5020,2110],[18,4810,2420],[19,5185,2460],[18,5420,2600],[19,5780,2200],
+     [17,3810,2080],[17,4030,2210],[18,3410,2340],[18,3435,2245],[19,3770,2355],[19,3910,2315],
+     [17,5145,2084],[18,4940,2270],[19,5620,2210],[18,5560,2000],[17,5760,2160],
      [17,1420,1600],[17,1620,1390],[17,1745,1700],[19,1870,1530],[18,2390,1240],
      [19,2830,1900],[18,2520,2200],[18,2580,2320],[17,1690,2590],[19,1230,2390],
      [18,1880,3190],[19,2280,3040],[17,2850,2880],[17,3270,3070],[19,3850,3120],
@@ -87,7 +87,8 @@ const Land=(()=>{
      a.turn=rand(3,7);
      a.stroll=bound(at(a.home,rand(0,Math.PI*2),rand(38,deer?160:110)))
    }
-   if(a.npc>=17&&dist(a,G.h)<(deer?124:88)&&dist(a,a.home)<240&&!a.flee){
+   const startled=(deer?124:88)*(G.h.walk&&G.h.running?1.5:1);
+   if(a.npc>=17&&dist(a,G.h)<startled&&dist(a,a.home)<240&&!a.flee){
      a.stroll=bound(at(a,dir(G.h,a),deer?188:rabbit?132:85));
      a.turn=rand(2,3.6);a.flee=true
    }
@@ -99,7 +100,7 @@ const Land=(()=>{
    a.hop=rabbit&&a.walk?10*Math.abs(Math.sin(G.t*(a.flee?13:9)+a.seed)):0
  }
  function populate(G){
-   // Ten pairs of small hunting groups, leaving the area around each road open on arrival.
+   // Ten hunting groups of four, leaving the area around each road open on arrival.
    const clusters=[[3350,2190],[4550,2250],[1600,1950],[2100,2870],[2740,1230],
      [3500,3070],[4590,1220],[5220,3010],[6040,1890],[6290,2890]];
    const avoid=[G.h,...G.points];
@@ -146,7 +147,8 @@ const Land=(()=>{
      const name=(instance?'秘境 · ':'往 ')+get(to).name;
      G.points.push({x,y,to,action:'road:'+to,name,npc:15,instance});
      if(to===from){
-       const entry=at({x,y},dir({x,y},{x:MW/2,y:MH/2}),232);
+       // The east path in the grove curves north around the tree line.
+       const entry=z===11?(from===6?{x:5410,y:2110}:{x:3580,y:2170}):at({x,y},dir({x,y},{x:MW/2,y:MH/2}),232);
        Object.assign(G.h,entry)
      }
    }

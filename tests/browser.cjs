@@ -19,6 +19,16 @@ const errors=[];
    await page.locator(parent+'[data-act="'+a+'"]:visible').first().click()
  };
  const key=k=>page.keyboard.press(k);
+ const waitForRoad=async zone=>{
+   try {
+     await page.waitForFunction(z=>g.z===z&&!panel,zone,{polling:120,timeout:75000});
+   } catch(e) {
+     console.error('Road to '+zone,await page.evaluate(()=>({
+       from:g.z,time:g.t,x:g.h.x,y:g.h.y,goal:g.goal?.to,dead:g.dead,panel
+     })));
+     throw e;
+   }
+ };
  const shot=async label=>{
    await page.mouse.move(8,8);await page.waitForTimeout(300);
    await page.waitForFunction(()=>$('toast').textContent==='');
@@ -43,7 +53,7 @@ const errors=[];
    const before=await page.evaluate(()=>{
      const b=cv.getBoundingClientRect();
      for(const o of [...g.drops.list].reverse()){
-       if(o.kind!=='item'||!o.label||dist(o,g.h)<150)continue;
+       if(o.kind!=='item'||!o.label||dist(o,g.h)<150||g.drops.hit(o.label)!==o)continue;
        const x=b.x+(o.label.x-cam.x)*b.width/W,y=b.y+(o.label.y-cam.y)*b.height/H;
        if(document.elementFromPoint(x,y)!==cv)continue;
        return {x,y,id:o.id,bag:g.p.bag.length}
@@ -68,11 +78,11 @@ const errors=[];
  await key('b');await shot('06-bag');await click('forge');await key('Escape');await key('m');
  await click('region:1');assert.equal(await page.locator('[data-act="travel:1"]').count(),0);
  await click('region:11');await shot('07-map');await click('walk:11');
- await page.waitForFunction(()=>g.z===11&&!panel);
+ await waitForRoad(11);
  assert.ok(await page.evaluate(()=>g.map.name==='桃花林'&&g.p.home===5&&g.p.visited.includes(11)&&[17,18,19].every(n=>g.animals.some(o=>o.npc===n))));
  await shot('07-grove');
  await key('m');await click('region:6');await click('walk:6');
- await page.waitForFunction(()=>g.z===6&&!panel);
+ await waitForRoad(6);
  assert.ok(await page.evaluate(()=>g.p.visited.includes(6)&&Land.allowed(g.p,1)));
  await shot('07-wild6');await travel(1);
  await page.waitForTimeout(700);await shot('08-start');await page.keyboard.down('Space');await page.waitForTimeout(830);await key('q');await shot('09-fight');await key('e');await page.keyboard.up('Space');
@@ -137,6 +147,67 @@ const errors=[];
  assert.equal(await page.evaluate(()=>g.p.cycle),1);await page.reload();await click('resume');
  const recap=await page.evaluate(()=>({name:g.p.name,ends:g.p.ends,cycle:g.p.cycle,z:g.z,cleared:g.p.cleared,book:g.p.book,best:g.p.best,school:g.p.school[0]}));
  console.log(recap);assert.deepEqual(recap,{name:'顾疏影',ends:[0],cycle:1,z:0,cleared:0,book:[1,2,3,4],best:1,school:1});
+ // Follow the three scenic destinations with the actual landscape and steering
+ // enabled. Advance the simulation at 60 Hz for long empty stretches, then
+ // present the scene and step over every reward before starting the next leg.
+ await travel(11);
+ const trip=await page.evaluate(()=>({coins:g.p.gold,gear:g.p.bag.length}));
+ for(let i=0;i<3;i++){
+   await key('m');await click('sights');
+   if(!i)await shot('23-grove-map');
+   await page.locator('.place[data-act="scenic:'+i+'"]').click();
+   const arrival=await page.evaluate(index=>{
+     const target=g.points.find(v=>v.scenic===index);
+     for(let t=0;t<60*35&&!panel&&!target.seen;t++){
+       g.tick(1/60,{});
+       if(t%12===0)camera(g,.2)
+     }
+     camera(g);world(g,null,false);renderHUD();
+     return {name:target.title,seen:target.seen,distance:dist(target,g.h),
+       items:g.drops.list.map(o=>o.kind).sort(),zone:g.z}
+   },i);
+   assert.ok(arrival.zone===11&&arrival.seen&&arrival.distance<137,JSON.stringify(arrival));
+   assert.deepEqual(arrival.items,i===2?['gold','item']:['gold']);
+   await shot('24-grove-'+i);
+   await page.evaluate(()=>{
+     for(const o of [...g.drops.list]){
+       if(!g.drops.list.includes(o))continue;
+       if(!command({type:'loot',uid:o.id,run:false})||!g.drops.list.includes(o))throw Error('No approach to scenic drop');
+       for(let n=0;n<60*8&&g.goal===o;n++)g.tick(1/60,{});
+       if(g.drops.list.includes(o))throw Error('Scenic drop unreachable');
+     }
+   });
+ }
+ assert.ok(await page.evaluate(({coins,gear})=>g.p.gold>coins&&g.p.bag.length===gear+1&&
+   g.points.filter(o=>o.scenic!=null).every(o=>read(slot).shrines.includes(o.stamp)),trip));
+ const hike=await page.evaluate(()=>{
+   const results=[];
+   for(const corner of [{x:1005,y:990},{x:6795,y:3489}]){
+     command({type:'walk',...corner,run:true});
+     for(let i=0;i<60*35&&!panel&&g.goal;i++)g.tick(1/60,{});
+     camera(g);world(g,null,false);renderHUD();
+     results.push({z:g.z,distance:dist(g.h,corner),camera:[Math.round(cam.x),Math.round(cam.y)]});
+   }
+   return results
+ });
+ console.log('Grove diagonal',hike);
+ assert.ok(hike.every(v=>v.z===11&&v.distance<9));
+ await shot('25-grove-edge');
+ // Isolated camera probe after the actual traversal. Directly position the
+ // camera to render all 48 extreme views, independent of enemy aggro.
+ const views=await page.evaluate(()=>{
+   let count=0;
+   for(let z=0;z<12;z++){
+     g.enter(z);
+     for(const x of [1005,6795])for(const y of [990,3489]){
+       Object.assign(g.h,{x,y});camera(g);
+       if(Math.abs(cam.x+W/2-x)>1||Math.abs(cam.y+H*.55-y)>1)throw Error('Camera clamp '+z);
+       world(g,null,false);renderHUD();count++;
+     }
+   }
+   return count
+ });
+ assert.equal(views,48);console.log('Rendered edge views',views);
  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
