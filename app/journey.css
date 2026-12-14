@@ -1,0 +1,80 @@
+#scene{width:1536px;height:864px}
+.name-field{font-size:17px;color:var(--tan)}
+#heroName{width:250px;border:1px solid #ad905b;background:#081216;color:#fff0ca;padding:7px 13px;font:19px var(--ui);user-select:text;-webkit-user-select:text;caret-color:#fff;outline:none}
+#heroName:focus{border-color:#ffda94;box-shadow:0 0 14px #ffb34345}
+#heroName::selection{background:#854237}
+.job{height:467px}
+.arts-grid{margin:16px 0;grid-template-columns:1fr 1fr;gap:15px}
+.art-card{padding:16px}
+.art-card p{font-size:16px;margin-top:6px}
+.rank{font:18px var(--pixel);letter-spacing:3px;color:var(--gold)}
+.branches{gap:9px;margin-top:13px;align-items:stretch}
+.branches button{flex:1;padding:10px 12px;background:#12232a;min-height:91px}
+.branches b{font:20px var(--pixel);color:var(--gold)}
+.branches button:disabled{opacity:.72;filter:none}
+.branches button.known{border-color:#85dabc;background:#124135;opacity:1}
+.branches button:not(:disabled){border-color:#d69e50;background:linear-gradient(120deg,#663123,#351e15)}
+.branches p{font:15px/1.42 var(--ui);color:#e4dbc8}
+.vinfo .song{font:19px var(--pixel);white-space:nowrap;max-width:196px;overflow:hidden;text-overflow:ellipsis}
+.vinfo{width:312px}.vinfo .row{gap:4px}
+#gold{font-size:17px;white-space:nowrap}
+.gear-id{margin-bottom:12px;min-height:119px;margin-top:-5px}
+#tryOn{width:124px;height:144px;background:radial-gradient(ellipse,#30504d88,transparent 72%);margin:-12px -7px}
+.gear-id h3{overflow-wrap:anywhere}
+.gear .slot{height:76px}
+.gear .ic{width:73px;height:73px}
+.utilities{gap:15px}
+#log{max-width:399px}
+#hud .objective.after-fight{pointer-events:auto;border-color:#90ebc7;color:#c6f5d9;animation:pulse 1.75s infinite alternate}
+@keyframes pulse{to{filter:brightness(1.35)}}
+.atlas-wrap{align-items:stretch;gap:24px}
+.atlas{position:relative;height:547px;width:965px;border:1px solid #927344;box-shadow:inset 0 0 42px #030805e0;background:linear-gradient(0deg,#05121adb,#0713181f 17%,#0713180c 90%,#0713186b),url(art/atlas.png) center/100% 100%}
+.atlas svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;min-width:94px;height:34px;z-index:1}
+.pin i{width:23px;height:23px;background:#11181b;border:3px solid #f5db97;box-shadow:0 0 0 2px #15120c,0 3px 10px #000;border-radius:50%;margin:4px}
+.pin.dungeon i{border-radius:1px;rotate:45deg;border-color:#ffaf8c}
+.pin.visited i{background:#5dc1a2;border-color:#ceffeb}
+.pin.dungeon.visited i{background:#d53f25;border-color:#ffe089}
+.pin.current i{background:#ffe58e;border-color:#fffecc;box-shadow:0 0 0 4px #e46314,0 0 22px 8px #ffb236ed}
+.pin span{background:linear-gradient(100deg,#071317e3,#040d10 58%,#081115ec);border:1px solid #907855;padding:4px 11px;white-space:nowrap;font:22px var(--pixel);color:#fff5e2;margin-top:5px;text-shadow:0 1px 3px black}
+.pin.focus span{color:#fff3be;border-color:#ffedac;background:#882d1f}
+.pin.focus{z-index:2}.pin.focus i:before{content:'';position:absolute;inset:-8px;border:1px solid #fff3bc;border-radius:inherit}
+.pin i{position:relative}
+.map-legend{position:absolute;left:18px;bottom:8px;font-size:15px;color:#f8ead3;text-shadow:1px 1px #050b0d}
+.atlas-detail{width:312px;gap:12px;font-size:17px}
+.atlas-detail .vista{height:181px;position:relative;background-size:cover;border:1px solid var(--rule);background-position:center}
+.vista img{position:absolute;left:0;right:0;margin:auto;height:94%;width:100%;object-fit:contain;top:5px}
+.vista h2{position:absolute;left:0;bottom:0;right:0;padding:32px 12px 7px;background:linear-gradient(transparent,#070f12eb);font:29px var(--pixel)}
+.zone-thumb{width:119px;height:68px;background-position:center;background-size:cover}
+.atlas-detail .btn{width:100%}
+#bagGrid{row-gap:6px;max-height:none;overflow:visible;scrollbar-gutter:auto;column-gap:10px}
+#bagGrid .slot{height:54px}
+#bagGrid .ic{width:51px;height:51px}
+.preview-button{position:relative;display:grid;place-items:center;cursor:zoom-in;min-width:111px;height:122px}
+.preview-button span{font-size:14px;position:absolute;bottom:0;right:2px;background:#081414ce;color:#f6d18e;padding:1px 6px;border:1px solid #b196596e}
+.preview-button:hover span{color:white;border-color:#f5dba3}
+.wardrobe{display:grid;grid-template-columns:1fr 472px 1fr;align-items:center;gap:12px;background:radial-gradient(ellipse,#26474894,transparent 67%),linear-gradient(0deg,#03080da8,#020b115e);border:1px solid #7965456e;padding:0 12px 16px}
+.slot-summary{margin:17px 0;padding:12px 11px;background:#101b21c4;border:1px solid #5b5545;min-height:91px;font-size:18px}
+.slot-summary.focus{border-color:#e0ba76;background:linear-gradient(100deg,#59412eaa,#181d20bf)}
+.empty-piece{display:block;width:52px;height:52px;border:1px solid #79654577;background:linear-gradient(45deg,transparent 49%,#79654577 50%,transparent 51%)}
+#costume{display:block;width:472px;height:461px}
+.model span{font:21px var(--pixel);min-width:47px;text-align:center}
+.relic-icon{display:inline-block;flex-shrink:0;vertical-align:middle;background:#060a0d url(art/relics.png) no-repeat;background-size:292% 400%}
+.coat{display:inline-flex;align-items:center}
+.atlas-detail{gap:10px}
+.atlas-detail .btn{min-height:42px;padding:6px 12px}
+.atlas-detail .vista{flex:0 0 171px}
+.local-layout{align-items:stretch;gap:22px}
+.local-land{position:relative;width:765px;height:431px;background-size:100% 100%;isolation:isolate;border:1px solid var(--rule)}
+.local-land:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06151ded,#0c202536 22%,#07171d33 83%,#041116aa)}
+.local-limits{position:absolute;inset:22.55% 12.88% 20.51%;border:1px dashed #e9d5afa6;box-shadow:0 0 0 1px #100e0766}
+.local-road{position:absolute;transform:translate(-50%,-50%);background:#0a191ee3;border:1px solid #e0b66c9e;padding:2px 8px;color:#f3dfb7;font:16px var(--pixel);white-space:nowrap;line-height:1.3}
+.local-road:hover{border-color:#ffe8ae;background:#82451c}
+.local-land .view i{border-radius:2px;rotate:45deg;width:17px;height:17px;margin:8px 4px}
+.local-land .view span{font-size:19px}
+.local-land .view:hover span{background:#60251e;color:#ffe5ac}
+.local-land .location{width:16px;height:16px;border:3px solid #ffefbe;background:#ec631d;box-shadow:0 0 0 2px #542610,0 0 20px 4px #ffd572;position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:2}
+.place{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.place p{color:#d1cbb9;font-size:17px}
+.place span{font-size:17px}
+.local-land .map-legend{color:#f6d596}

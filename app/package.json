@@ -1,0 +1,8 @@
+{
+  "name": "guideng",
+  "productName": "Guideng",
+  "version": "0.11.0",
+  "description": "归灯录",
+  "private": true,
+  "main": "main.cjs"
+}

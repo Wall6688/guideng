@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>归灯录 · 角色动画检视</title>
+<style>
+body {margin:0;background:#13191d;}
+canvas {width:100%;max-width:1600px;background:url(../app/art/0.png) center / 130% no-repeat;}
+img {width:5.8%;max-width:124px;}
+</style>
+<canvas width="1600" height="820"></canvas>
+<script src="../app/actors.js"></script>
+<script>
+const ctx=document.querySelector("canvas").getContext('2d');
+const ids="h0 h1 h2 npc pet m0 m1 m2 m3 m4 m5 m6 m7 b0 b1 b2 b3".split(" ");
+let settled=false;
+Actors.ready.then(()=>{
+    for(const id of ids) {
+        const img = document.createElement("img");
+        img.src=Actors.portrait(id);
+        document.body.append(img);
+    }
+    const pose=new URLSearchParams(location.search).get('pose');
+    function update(now) {
+        const t=pose?Number(pose):now/1000;
+        ctx.clearRect(0,0,1600,820);
+        for(let i=0;i<3;i++) {
+            for(let j=0;j<3;j++) {
+                Actors.draw(ctx,"h"+i,80+170*(i*3+j),166,124,{
+                    t,face:1,walk:j===1,attack:j===2?Math.max(0,Math.sin(t*5))*0.8:0,seed:i
+                });
+            }
+        }
+        for(let i=0;i<8;i++) {
+            Actors.draw(ctx,"m"+i,100+i*200,355,120,{t,face:i%2?-1:1,walk:true,attack:pose?.35:Math.max(0,Math.sin(t*3+i))*.9,seed:i});
+        }
+        for(let i=0;i<4;i++) {
+            Actors.draw(ctx,"b"+i,200+i*400,628,215,{t,face:i%2?-1:1,attack:pose?.35:(t+.2*i)%1,seed:i});
+        }
+        for(let i=0;i<8;i++) {
+            Actors.draw(ctx,ids[i],100+200*i,790,110,{t,face:i%2?-1:1,hurt:i>4?.85:0});
+        }
+        settled=true;
+        requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+});
+</script>

@@ -1,0 +1,20 @@
+"AppBuild"
+{
+    "AppID"       "<APP_ID>"
+    "Desc"        "Guideng 0.11.0 Windows x64"
+    "Preview"     "1"
+    "ContentRoot" "..\..\dist\v0.11.0\Guideng"
+    "BuildOutput" "..\..\dist\steam-output"
+    "Depots"
+    {
+        "<WINDOWS_DEPOT_ID>"
+        {
+            "FileMapping"
+            {
+                "LocalPath" "*"
+                "DepotPath" "."
+                "Recursive" "1"
+            }
+        }
+    }
+}
